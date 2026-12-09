@@ -64,7 +64,7 @@ func runTest(eng Engine, src string, readHarness func(string) (string, error), o
 }
 
 func main() {
-	root := flag.String("test262", "../test262", "test262 のディレクトリ")
+	root := flag.String("test262", "test262", "test262 のディレクトリ")
 	var opt Options
 	flag.BoolVar(&opt.Simple, "simple", false, "features・includes のあるテストを飛ばす")
 	flag.BoolVar(&opt.Reached, "reached", false, "negative でないテストは、末尾まで実行されたことも合格の条件にする")

@@ -1,4 +1,4 @@
-package minijs
+package picojs
 
 import (
 	"fmt"

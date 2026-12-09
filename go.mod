@@ -1,3 +1,3 @@
-module github.com/syumai/minimum-js-engine
+module github.com/syumai/picojs
 
 go 1.27.2

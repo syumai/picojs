@@ -1,5 +1,5 @@
-// Package minijs は、test262 の 1 ケースを通すためだけの最小の JS エンジン。
-package minijs
+// Package picojs は、test262 の 1 ケースを通すためだけの最小の JS エンジン。
+package picojs
 
 import (
 	"fmt"

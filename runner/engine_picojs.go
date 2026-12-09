@@ -5,29 +5,29 @@ package main
 import (
 	"errors"
 
-	"github.com/syumai/minimum-js-engine/minijs"
+	"github.com/syumai/picojs"
 )
 
-// miniEngine は、ゼロから書いた最小エンジン（minijs）をランナーにつなぐ。
-type miniEngine struct{}
+// picoEngine は、ゼロから書いた最小エンジン（picojs）をランナーにつなぐ。
+type picoEngine struct{}
 
-func newEngine() Engine { return miniEngine{} }
+func newEngine() Engine { return picoEngine{} }
 
-func (miniEngine) Run(src string, print func(string)) error {
-	prog, err := minijs.Parse(src)
+func (picoEngine) Run(src string, print func(string)) error {
+	prog, err := picojs.Parse(src)
 	if err != nil {
 		return toJSError("parse", err)
 	}
-	if err := minijs.Exec(prog, print); err != nil {
+	if err := picojs.Exec(prog, print); err != nil {
 		return toJSError("runtime", err)
 	}
 	return nil
 }
 
 func toJSError(phase string, err error) *JSError {
-	var se *minijs.SyntaxError
-	var ni *minijs.NotImplemented
-	var re *minijs.RuntimeError
+	var se *picojs.SyntaxError
+	var ni *picojs.NotImplemented
+	var re *picojs.RuntimeError
 	switch {
 	case errors.As(err, &se):
 		return &JSError{Phase: phase, Name: "SyntaxError", Msg: se.Msg}
